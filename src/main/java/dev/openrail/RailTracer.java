@@ -226,7 +226,7 @@ final class RailTracer {
                 return;
             }
             Rail.Shape shape = RailUtil.shapeOf(next);
-            Side through = shape == null ? null : RailShapes.otherEnd(shape, in);
+            Side through = shape == null ? null : RailShapes.exit(shape, in);
             if (leavingNode && port.arm() != null) {
                 through = port.arm(); // the exit arm is switched to lead this way
             } else {

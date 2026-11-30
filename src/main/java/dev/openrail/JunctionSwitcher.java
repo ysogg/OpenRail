@@ -112,7 +112,7 @@ public final class JunctionSwitcher implements Listener {
             if (shape == null) {
                 return;
             }
-            Side through = RailShapes.otherEnd(shape, in);
+            Side through = RailShapes.exit(shape, in);
             Side toJunction = RailUtil.junctionBeside(next, in, junctions);
             if (toJunction != null && RailUtil.canAim(next, in, toJunction, junctions) && !powered(next, toJunction)) {
                 if (intoJunction(rider, next, in, toJunction, through)) {

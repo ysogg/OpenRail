@@ -36,7 +36,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
  */
 public final class TrackGraph {
 
-    private static final int FORMAT = 2;
+    private static final int FORMAT = 3;
 
     private final File file;
     private final Logger log;

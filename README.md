@@ -98,8 +98,9 @@ arms, unsigned rails are never switched.
 * Track running into an unloaded chunk waits there and carries on when the chunk loads. Changes made while
   OpenRail isn't running, or by tools that don't report block changes (such as WorldEdit), aren't seen until
   something nearby changes again or an operator runs `/railmap retrace`.
-* Unsigned splits are followed as their rail is shaped; a rail reached from a side it doesn't join counts as the
-  end of the track.
+* Unsigned splits are followed as their rail is shaped. Track that runs straight into the outside of a curve carries
+  on straight across it so parallel tracks with a crossover at each end don't need a junction.
+  Any other rail reached from a side it doesn't join counts as the end of the track.
 * Lines are simplified to their corners for the map. Stored in `plugins/OpenRail/tracks.yml`. Routing and
   estimates work with or without BlueMap.
 

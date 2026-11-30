@@ -51,6 +51,25 @@ final class RailShapes {
         return s[0] == side ? s[1] : s[1] == side ? s[0] : null;
     }
 
+    /**
+     * The side a cart entering by {@code in} leaves by, or null if it can't tell. A cart running into the outside
+     * of a curve is carried across it and leaves straight on, as vanilla minecarts do.
+     */
+    static Side exit(Rail.Shape shape, Side in) {
+        Side other = otherEnd(shape, in);
+        if (other != null) {
+            return other;
+        }
+        return isCurve(shape) && joins(shape, in.opposite()) ? in.opposite() : null;
+    }
+
+    static boolean isCurve(Rail.Shape shape) {
+        return switch (shape) {
+            case NORTH_EAST, NORTH_WEST, SOUTH_EAST, SOUTH_WEST -> true;
+            default -> false;
+        };
+    }
+
     static boolean isAscending(Rail.Shape shape) {
         return shape.name().startsWith("ASCENDING");
     }
